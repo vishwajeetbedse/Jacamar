@@ -13,7 +13,7 @@
     "test": "tsx --test src/lib/score.test.ts src/lib/query.test.ts src/lib/markdown.test.ts src/lib/repos.test.ts src/server/store.test.ts src/server/github.test.ts src/server/publicMode.test.ts"
   },
   "dependencies": {
-    "@google/genai": "^2.4.0",
+    "@google/genai": "^3.12.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
     "lucide-react": "^0.546.0",
