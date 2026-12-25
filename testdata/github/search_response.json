@@ -1,0 +1,58 @@
+{
+  "data": {
+    "rateLimit": {
+      "cost": 1,
+      "remaining": 4992,
+      "resetAt": "2026-06-15T13:00:00Z"
+    },
+    "search": {
+      "issueCount": 1,
+      "nodes": [
+        {
+          "__typename": "Issue",
+          "id": "I_kwDOFixture01",
+          "number": 42,
+          "title": "Support NDJSON streaming export format",
+          "url": "https://github.com/example/drift-cli/issues/42",
+          "state": "OPEN",
+          "body": "Steps to reproduce:\n```go\nexport.Run(ctx)\n```\n- [ ] Add flag\n- [ ] Add test",
+          "createdAt": "2026-06-12T10:00:00Z",
+          "updatedAt": "2026-06-12T10:00:00Z",
+          "author": { "login": "marta-k" },
+          "comments": { "totalCount": 0, "nodes": [] },
+          "reactions": { "totalCount": 6 },
+          "assignees": { "totalCount": 0 },
+          "closedByPullRequestsReferences": { "totalCount": 0 },
+          "timelineItems": { "nodes": [] },
+          "labels": {
+            "nodes": [
+              { "name": "good first issue", "color": "0D6E5D" }
+            ]
+          },
+          "repository": {
+            "nameWithOwner": "example/drift-cli",
+            "url": "https://github.com/example/drift-cli",
+            "description": "Fast single-binary auditor in Go.",
+            "stargazerCount": 2400,
+            "forkCount": 190,
+            "watchers": { "totalCount": 42 },
+            "primaryLanguage": { "name": "Go", "color": "00ADD8" },
+            "licenseInfo": { "spdxId": "MIT" },
+            "isArchived": false,
+            "isFork": false,
+            "pushedAt": "2026-06-14T08:00:00Z",
+            "contributing": { "__typename": "Blob" },
+            "pullRequests": {
+              "nodes": [
+                {
+                  "mergedAt": "2026-06-13T09:00:00Z",
+                  "authorAssociation": "CONTRIBUTOR"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

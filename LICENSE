@@ -1,0 +1,15 @@
+GNU AFFERO GENERAL PUBLIC LICENSE
+Version 3, 19 November 2007
+
+ACTION REQUIRED — DO NOT PARAPHRASE THIS LICENSE FILE.
+
+Replace this placeholder with the exact, unmodified, verbatim text of the
+GNU Affero General Public License v3.0 from the Free Software Foundation:
+
+    https://www.gnu.org/licenses/agpl-3.0.txt
+
+For example, run:
+
+    curl -fsSL https://www.gnu.org/licenses/agpl-3.0.txt -o LICENSE
+
+SPDX-License-Identifier: AGPL-3.0-only

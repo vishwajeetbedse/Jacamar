@@ -1,0 +1,6 @@
+{
+  "name": "Jacamar",
+  "description": "High-signal radar for genuinely unclaimed, actively maintained open-source GitHub issues in a calm Bento Creme interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

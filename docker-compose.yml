@@ -1,0 +1,15 @@
+services:
+  jacamar:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      GITHUB_TOKEN: "${GITHUB_TOKEN:-}"
+      JACAMAR_SOURCE_URL: "${JACAMAR_SOURCE_URL:-https://github.com/jacamar-oss/jacamar}"
+      JACAMAR_PUBLIC_MODE: "${JACAMAR_PUBLIC_MODE:-false}"
+      JACAMAR_DB: "/data/jacamar.db"
+      LOG_FORMAT: "json"
+    volumes:
+      - jacamar-data:/data
+volumes:
+  jacamar-data:

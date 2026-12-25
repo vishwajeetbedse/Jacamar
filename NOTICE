@@ -1,0 +1,11 @@
+Jacamar
+Copyright (c) 2025 The Jacamar Contributors
+Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only).
+
+Third-Party Notices:
+- Go standard library — BSD-3-Clause
+- golang.org/x/sync — BSD-3-Clause
+- modernc.org/sqlite — BSD-3-Clause
+- React, React DOM, Vite, Express — MIT License
+- Lucide Icons — ISC License
+- Fraunces, Inter, JetBrains Mono — SIL Open Font License 1.1
