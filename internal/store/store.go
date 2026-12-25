@@ -52,7 +52,7 @@ func Open(path string) (*Store, error) {
 	return &Store{db: db}, nil
 }
 
-func (s *Store) Ping() error { return s.db.Ping() }
+func (s *Store) Ping() error  { return s.db.Ping() }
 func (s *Store) Close() error { return s.db.Close() }
 
 func (s *Store) UpsertBookmark(issue score.Issue, notes string) error {

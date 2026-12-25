@@ -9,7 +9,7 @@
 ## Reporting a Vulnerability
 Please **do not** open public GitHub issues for security vulnerabilities.
 
-Instead, report privately via **GitHub Private Vulnerability Reporting** (Security tab -> *Report a vulnerability*) or email `security@jacamar-oss.example`.
+Instead, report privately via **GitHub Private Vulnerability Reporting** (Security tab -> *Report a vulnerability*).
 
 Include:
 - Steps to reproduce or proof of concept

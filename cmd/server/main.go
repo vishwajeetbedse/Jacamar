@@ -9,6 +9,7 @@ import (
 	"errors"
 	"io/fs"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -42,6 +43,7 @@ func main() {
 	dbPath := envOr("JACAMAR_DB", "jacamar.db")
 	sourceURL := envOr("JACAMAR_SOURCE_URL", "https://github.com/jacamar-oss/jacamar")
 	token := os.Getenv("GITHUB_TOKEN")
+	publicMode := strings.EqualFold(strings.TrimSpace(os.Getenv("JACAMAR_PUBLIC_MODE")), "true")
 
 	st, err := store.Open(dbPath)
 	if err != nil {
@@ -73,6 +75,7 @@ func main() {
 			"rateResetAt":   rate.ResetAt,
 			"version":       version,
 			"sourceUrl":     sourceURL,
+			"readOnly":      publicMode,
 		})
 	})
 	mux.HandleFunc("GET /api/search", func(w http.ResponseWriter, r *http.Request) {
@@ -174,9 +177,9 @@ func main() {
 	fileServer := http.FileServer(http.FS(sub))
 	mux.Handle("/", fileServer)
 
-	handler := securityHeaders(mux)
+	handler := securityHeaders(protectPublicState(mux, publicMode))
 	srv := &http.Server{
-		Addr:              ":" + port,
+		Addr:              net.JoinHostPort(listenHost(publicMode), port),
 		Handler:           handler,
 		ReadHeaderTimeout: 5 * time.Second,
 	}
@@ -197,11 +200,34 @@ func main() {
 	_ = srv.Shutdown(ctx)
 }
 
+func listenHost(publicMode bool) string {
+	if host := strings.TrimSpace(os.Getenv("HOST")); host != "" {
+		return host
+	}
+	if publicMode {
+		return "0.0.0.0"
+	}
+	return "127.0.0.1"
+}
+
 func securityHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
-		w.Header().Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'")
+		w.Header().Set("Content-Security-Policy", "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; style-src 'self'; script-src 'self'")
+		next.ServeHTTP(w, r)
+	})
+}
+
+func protectPublicState(next http.Handler, publicMode bool) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if publicMode && (r.URL.Path == "/api/bookmarks" || r.URL.Path == "/api/hidden") {
+			writeJSON(w, http.StatusForbidden, map[string]string{
+				"error": "saved data is disabled in public mode",
+				"code":  "PUBLIC_MODE_READ_ONLY",
+			})
+			return
+		}
 		next.ServeHTTP(w, r)
 	})
 }

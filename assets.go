@@ -7,5 +7,5 @@ import "embed"
 
 // WebFS embeds the standalone Phase 1 Bento/Creme web interface.
 //
-//go:embed web/index.html
+//go:embed web
 var WebFS embed.FS

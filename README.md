@@ -106,9 +106,10 @@ By default it listens on `http://localhost:8080`.
 | :--- | :--- | :--- |
 | `GITHUB_TOKEN` | _(empty)_ | Public read-only GitHub PAT used server-side for GraphQL requests |
 | `PORT` | `3000` (Node) / `8080` (Go) | HTTP server listen port |
+| `HOST` | `127.0.0.1` (private mode) / `0.0.0.0` (public mode) | HTTP bind address; override explicitly only when needed |
 | `JACAMAR_DB` | `jacamar.db` | SQLite database file path |
 | `JACAMAR_SOURCE_URL` | `https://github.com/jacamar-oss/jacamar` | Source repository link displayed in the footer and Settings |
-| `JACAMAR_PUBLIC_MODE` | `false` | Enables per-IP rate limiting for public deployments |
+| `JACAMAR_PUBLIC_MODE` | `false` (Node) / `true` (Docker) | Enables Node per-IP rate limiting and disables saved-state APIs for public deployments |
 | `LOG_FORMAT` | `text` | Server log format (`text` or `json`) |
 
 ## Project Structure
