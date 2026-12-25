@@ -161,6 +161,7 @@ export interface SearchResponse {
 export interface StatusResponse {
   hasToken: boolean;
   mode: 'live' | 'indexed';
+  readOnly?: boolean;
   rateRemaining: number | null;
   rateCost: number | null;
   rateResetAt: string | null;

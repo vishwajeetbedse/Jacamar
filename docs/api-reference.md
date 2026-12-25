@@ -1,5 +1,9 @@
 # API Reference
 
+When the Node server runs with `JACAMAR_PUBLIC_MODE=true`, bookmark, preset, and hidden-list
+endpoints return `403 PUBLIC_MODE_READ_ONLY`. The Go server denies bookmark and hidden-list
+endpoints in public mode. Saved state is disabled to prevent cross-visitor access.
+
 All errors return `{ "error": "message", "code": "MACHINE_CODE" }`.
 
 - `GET /api/status` — Engine status, token presence, rate-limit snapshot, version, and AGPL-3.0 `sourceUrl`.

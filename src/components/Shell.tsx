@@ -125,6 +125,12 @@ export function Shell({
         </div>
       </header>
 
+      {status?.readOnly && (
+        <div role="status" className="border-b border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-xs text-[var(--muted)]">
+          Public mode is read-only. Bookmarks, presets, and hidden lists are disabled to protect shared data.
+        </div>
+      )}
+
       {demoMode && (
         <div
           role="status"

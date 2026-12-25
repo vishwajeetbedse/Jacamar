@@ -261,15 +261,23 @@ func (c *Client) fetchSearch(ctx context.Context, q string, first int) ([]score.
 					Comments struct {
 						TotalCount int `json:"totalCount"`
 						Nodes      []struct {
-							Author    struct{ Login string `json:"login"` } `json:"author"`
-							Body      string                                `json:"body"`
-							CreatedAt string                                `json:"createdAt"`
+							Author struct {
+								Login string `json:"login"`
+							} `json:"author"`
+							Body      string `json:"body"`
+							CreatedAt string `json:"createdAt"`
 						} `json:"nodes"`
 					} `json:"comments"`
-					Reactions struct{ TotalCount int `json:"totalCount"` } `json:"reactions"`
-					Assignees struct{ TotalCount int `json:"totalCount"` } `json:"assignees"`
-					Closing   struct{ TotalCount int `json:"totalCount"` } `json:"closedByPullRequestsReferences"`
-					Timeline  struct {
+					Reactions struct {
+						TotalCount int `json:"totalCount"`
+					} `json:"reactions"`
+					Assignees struct {
+						TotalCount int `json:"totalCount"`
+					} `json:"assignees"`
+					Closing struct {
+						TotalCount int `json:"totalCount"`
+					} `json:"closedByPullRequestsReferences"`
+					Timeline struct {
 						Nodes []struct {
 							Typename string `json:"__typename"`
 							Source   struct {
@@ -286,8 +294,10 @@ func (c *Client) fetchSearch(ctx context.Context, q string, first int) ([]score.
 						Description   string `json:"description"`
 						Stars         int    `json:"stargazerCount"`
 						Forks         int    `json:"forkCount"`
-						Watchers      struct{ TotalCount int `json:"totalCount"` } `json:"watchers"`
-						Language      struct {
+						Watchers      struct {
+							TotalCount int `json:"totalCount"`
+						} `json:"watchers"`
+						Language struct {
 							Name  string `json:"name"`
 							Color string `json:"color"`
 						} `json:"primaryLanguage"`

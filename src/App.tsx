@@ -355,6 +355,10 @@ export default function App() {
 
   const handleToggleBookmark = useCallback(
     async (issue: Issue) => {
+      if (status?.readOnly) {
+        showToast({ message: 'Saved data is disabled in public mode.' });
+        return;
+      }
       const exists = bookmarks.some((b) => b.id === issue.id);
       if (exists) {
         const previous = bookmarks.find((b) => b.id === issue.id)!;
@@ -383,11 +387,15 @@ export default function App() {
         showToast({ message: `Saved ${issue.repo.nameWithOwner}#${issue.number}.` });
       }
     },
-    [bookmarks, showToast],
+    [bookmarks, showToast, status?.readOnly],
   );
 
   const handleSaveNote = useCallback(
     async (issue: Issue, note: string) => {
+      if (status?.readOnly) {
+        showToast({ message: 'Saved data is disabled in public mode.' });
+        return;
+      }
       const exists = bookmarks.some((b) => b.id === issue.id);
       if (!exists) {
         const savedIssue = { ...issue, bookmarked: true, notes: note };
@@ -407,11 +415,15 @@ export default function App() {
       }
       showToast({ message: 'Note saved.' });
     },
-    [bookmarks, showToast],
+    [bookmarks, showToast, status?.readOnly],
   );
 
   const handleHideIssue = useCallback(
     async (issue: Issue) => {
+      if (status?.readOnly) {
+        showToast({ message: 'Saved data is disabled in public mode.' });
+        return;
+      }
       const item: HiddenItem = {
         kind: 'issue',
         target: issue.id,
@@ -435,11 +447,15 @@ export default function App() {
         },
       });
     },
-    [showToast],
+    [showToast, status?.readOnly],
   );
 
   const handleMuteRepo = useCallback(
     async (repoName: string) => {
+      if (status?.readOnly) {
+        showToast({ message: 'Saved data is disabled in public mode.' });
+        return;
+      }
       const item: HiddenItem = {
         kind: 'repo',
         target: repoName,
@@ -463,24 +479,36 @@ export default function App() {
         },
       });
     },
-    [showToast],
+    [showToast, status?.readOnly],
   );
 
   const handleRestoreHidden = useCallback(async (kind: HiddenKind, target: string) => {
+    if (status?.readOnly) {
+      showToast({ message: 'Saved data is disabled in public mode.' });
+      return;
+    }
     setHidden((prev) => prev.filter((h) => !(h.kind === kind && h.target === target)));
     await fetch(
       `/api/hidden?kind=${encodeURIComponent(kind)}&target=${encodeURIComponent(target)}`,
       { method: 'DELETE' },
     );
-  }, []);
+  }, [showToast, status?.readOnly]);
 
   const handleClearHidden = useCallback(async (kind?: HiddenKind) => {
+    if (status?.readOnly) {
+      showToast({ message: 'Saved data is disabled in public mode.' });
+      return;
+    }
     setHidden((prev) => (kind ? prev.filter((h) => h.kind !== kind) : []));
     await fetch(`/api/hidden?all=1${kind ? `&kind=${kind}` : ''}`, { method: 'DELETE' });
-  }, []);
+  }, [showToast, status?.readOnly]);
 
   const handleBulkBookmark = useCallback(
     async (selected: Issue[]) => {
+      if (status?.readOnly) {
+        showToast({ message: 'Saved data is disabled in public mode.' });
+        return;
+      }
       const bmIds = new Set(bookmarks.map((b) => b.id));
       const toAdd = selected.filter((i) => !bmIds.has(i.id));
       if (toAdd.length === 0) return;
@@ -496,11 +524,15 @@ export default function App() {
       );
       showToast({ message: `Saved ${toAdd.length} issues.` });
     },
-    [bookmarks, showToast],
+    [bookmarks, showToast, status?.readOnly],
   );
 
   const handleBulkHide = useCallback(
     async (selected: Issue[]) => {
+      if (status?.readOnly) {
+        showToast({ message: 'Saved data is disabled in public mode.' });
+        return;
+      }
       const now = new Date().toISOString();
       const newItems = selected.map((i) => ({ kind: 'issue' as const, target: i.id, createdAt: now }));
       const ids = new Set(selected.map((i) => i.id));
@@ -516,11 +548,15 @@ export default function App() {
       );
       showToast({ message: `Hidden ${selected.length} issues.` });
     },
-    [showToast],
+    [showToast, status?.readOnly],
   );
 
   const handleSavePreset = useCallback(
     async (name: string) => {
+      if (status?.readOnly) {
+        showToast({ message: 'Saved data is disabled in public mode.' });
+        return;
+      }
       const res = await fetch('/api/presets', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -532,13 +568,17 @@ export default function App() {
         showToast({ message: `Saved view "${name}".` });
       }
     },
-    [params, showToast],
+    [params, showToast, status?.readOnly],
   );
 
   const handleDeletePreset = useCallback(async (id: string) => {
+    if (status?.readOnly) {
+      showToast({ message: 'Saved data is disabled in public mode.' });
+      return;
+    }
     setPresets((prev) => prev.filter((p) => p.id !== id));
     await fetch(`/api/presets?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
-  }, []);
+  }, [showToast, status?.readOnly]);
 
   const handleVerifyLive = useCallback(
     async (issueId: string): Promise<VerifyResponse | null> => {

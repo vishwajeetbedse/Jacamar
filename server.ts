@@ -8,6 +8,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { JacamarStore } from './src/server/store.ts';
+import { rejectPublicStateAccess } from './src/server/publicMode.ts';
 import { GitHubApiError, GitHubClient } from './src/server/github.ts';
 import {
   DEFAULT_SEARCH_PARAMS,
@@ -36,6 +37,7 @@ const SOURCE_URL = isSafeHttpUrl(process.env.JACAMAR_SOURCE_URL || '')
   : 'https://github.com/jacamar-oss/jacamar';
 const VERSION = '0.1.0';
 const PUBLIC_MODE = process.env.JACAMAR_PUBLIC_MODE === 'true';
+const HOST = process.env.HOST || (PUBLIC_MODE ? '0.0.0.0' : '127.0.0.1');
 
 const store = new JacamarStore(DB_PATH);
 const github = new GitHubClient({ token: process.env.GITHUB_TOKEN || '' });
@@ -152,7 +154,7 @@ async function startServer() {
         : "connect-src 'self' ws: wss:";
     res.setHeader(
       'Content-Security-Policy',
-      `default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; ${connectSrc}`,
+      `default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; script-src 'self'; ${connectSrc}`,
     );
     next();
   });
@@ -187,6 +189,7 @@ async function startServer() {
       version: VERSION,
       sourceUrl: SOURCE_URL,
       ftsAvailable: store.ftsAvailable,
+      readOnly: PUBLIC_MODE,
     });
   });
 
@@ -194,8 +197,8 @@ async function startServer() {
     const started = Date.now();
     try {
       const params = parseSearchParams(req.query);
-      const bookmarkIds = store.getBookmarkIds();
-      const hidden = store.listHidden();
+      const bookmarkIds = PUBLIC_MODE ? new Set<string>() : store.getBookmarkIds();
+      const hidden = PUBLIC_MODE ? [] : store.listHidden();
       const result = await github.search(params, bookmarkIds, hidden);
       logStructured('info', 'search', {
         source: result.meta.source,
@@ -233,6 +236,10 @@ async function startServer() {
       res.status(502).json({ error: 'Failed to verify issue state.', code: 'VERIFY_FAILED' });
     }
   });
+
+  app.use('/api/bookmarks', rejectPublicStateAccess(PUBLIC_MODE));
+  app.use('/api/presets', rejectPublicStateAccess(PUBLIC_MODE));
+  app.use('/api/hidden', rejectPublicStateAccess(PUBLIC_MODE));
 
   app.get('/api/bookmarks', (_req, res) => {
     try {
@@ -459,7 +466,7 @@ async function startServer() {
     app.use(vite.middlewares);
   }
 
-  const server = app.listen(PORT, '0.0.0.0', () => {
+  const server = app.listen(PORT, HOST, () => {
     logStructured('info', 'jacamar_started', {
       port: PORT,
       has_token: github.hasToken,
