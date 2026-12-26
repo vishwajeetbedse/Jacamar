@@ -4,6 +4,7 @@
 import 'dotenv/config';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
+import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -453,13 +454,14 @@ async function startServer() {
 
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(__dirname, 'dist');
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
     app.use(express.static(distDir));
     app.use((req, res, next) => {
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         next();
         return;
       }
-      res.sendFile(path.join(distDir, 'index.html'));
+      res.type('html').send(indexHtml);
     });
   } else {
     const { createServer: createViteServer } = await import('vite');
